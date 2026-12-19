@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasty — Download</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #17181b; color: #dedfe1;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif; padding: 24px;
+  }
+  .card {
+    width: min(720px, 100%); background: #202125; border: 1px solid #34353a;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; }
+  .body { padding: 22px 24px 26px; }
+  h1 { margin: 0 0 4px; font-size: 18px; letter-spacing: .5px; }
+  .sub { color: #8b8c93; font-size: 12px; margin-bottom: 18px; }
+  .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .spec {
+    background: #2b2c31; border: 1px solid #3d3e44; border-radius: 6px;
+    padding: 6px 10px; font: 11px 'Space Mono', ui-monospace, monospace; color: #b9bac0;
+  }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  a.btn {
+    text-decoration: none; text-align: center; border-radius: 8px; padding: 13px 22px;
+    font-weight: 700; font-size: 14px; letter-spacing: .3px;
+  }
+  .primary { background: #e89455; color: #231c18; }
+  .primary:hover { background: #f3a568; }
+  .ghost { background: #2b2c31; color: #d6d7db; border: 1px solid #45464b; }
+  .ghost:hover { border-color: #f39a50; color: #ffb877; }
+  .foot { margin-top: 18px; font-size: 11px; color: #74767e; line-height: 1.6; }
+  .foot a { color: #ffab60; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <video src="/output/tasty_video.mp4" controls autoplay muted loop playsinline poster="/output/tasty_poster.png"></video>
+    <div class="body">
+      <h1>🎬 Tasty — 3D product shot</h1>
+      <div class="sub">Rendered with Blender 5.0 · Cycles (CPU) · from the live scene engine</div>
+      <div class="specs">
+        <span class="spec">960 × 540</span>
+        <span class="spec">H.264 / MP4</span>
+        <span class="spec">24 fps</span>
+        <span class="spec">4.0 s · 96 frames</span>
+        <span class="spec">507 KB</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="/output/tasty_video.mp4" download="tasty_video.mp4">⤓ Download video (MP4)</a>
+        <a class="btn ghost" href="/output/tasty_poster.png" download="tasty_poster.png">⤓ Download poster (PNG)</a>
+      </div>
+      <div class="foot">
+        Source script: <code>blender-app/projects/tasty_video.py</code> — re-render any time with
+        <code>./.venv/bin/python projects/tasty_video.py</code>.<br>
+        Back to the editor: <a href="/">open the Blender web session</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
